@@ -2,7 +2,10 @@ font-family = "JetBrains Mono"
 font-size = 14
 theme = Dracula
 keybind = shift+enter=text:\n
+keybind = cmd+R=clear_screen
 working-directory = home
 window-inherit-working-directory = false
 
 confirm-close-surface = false
+term = xterm-ghostty
+mouse-scroll-multiplier = 1

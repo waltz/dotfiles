@@ -17,7 +17,7 @@ Another repo can layer on top by calling `install.sh <its-root>` with the same l
 
 These optional files are loaded if they exist:
 
-* `~/.config/zsh/local.d/*.zsh` and `~/.zshrc_local`
+* `~/.config/zsh/local.d/*.zsh`, then `~/.zshrc_local`. Keep secrets and per-machine values in `~/.zshrc_local` with mode `600`. It is never committed.
 * `~/.config/git/local`, which is where `user.email` belongs
 * `~/.config/tmux/local.conf`
 * `~/.config/nvim/local.lua`

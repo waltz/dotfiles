@@ -20,6 +20,7 @@ cask "sequel-ace"
 cask "utcclock"
 
 cask "rowanj-gitx"
+cask "domzilla-caffeine"
 cask "rectangle"
 cask "bartender"
 cask "stats"
