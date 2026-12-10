@@ -129,11 +129,7 @@ if (( $+commands[mise] )); then
   eval "$(mise activate zsh)"
 fi
 
-# Load overlay config, then this machine's ~/.zshrc_local so it wins.
-for f in ~/.config/zsh/local.d/*.zsh(N); do
-  source "$f"
-done
-unset f
+# Load this machine's ~/.zshrc_local last so it wins.
 [[ -f ~/.zshrc_local ]] && source ~/.zshrc_local
 
 # Report current directory to terminal via OSC 7 (enables Ghostty/iTerm2/etc to open new tabs in same directory)

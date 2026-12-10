@@ -1,5 +1,6 @@
 [user]
     name = CJ Bryan
+    email = cj@cjbryan.io
 
 [alias]
     co = checkout
@@ -71,8 +72,3 @@
 [credential "https://gist.github.com"]
     helper =
     helper = !gh auth git-credential
-
-# Machine-specific settings, such as user.email. Keep this last so it can
-# override anything above.
-[include]
-    path = ~/.config/git/local

@@ -1,4 +1,5 @@
 *.DS_Store
+/worktrees
 home/.vim/backups/*
 !home/.vim/backups/.gitkeep
 home/.vim/plugged/*

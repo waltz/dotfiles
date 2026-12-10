@@ -1,16 +1,13 @@
 #!/usr/bin/env bash
-# Link a dotfiles tree into $HOME.
+# Link this repo into $HOME.
 #
-# Usage: install.sh [repo-root]
-#
-# Every file under <repo-root>/home is linked into $HOME, then every file under
-# <repo-root>/<os> (darwin or linux). Overlay repos reuse this script by passing
-# their own root. Real files that would be replaced are moved into
+# Every file under home/ is linked into $HOME, then every file under <os>/
+# (darwin or linux). Real files that would be replaced are moved into
 # ~/.dotfiles-backup/<timestamp>/ first.
 
 set -euo pipefail
 
-root=$(cd "${1:-$(dirname "$0")}" && pwd)
+root=$(cd "$(dirname "$0")" && pwd)
 os=$(uname -s | tr '[:upper:]' '[:lower:]')
 backup_dir=$HOME/.dotfiles-backup/$(date -u +%Y%m%dT%H%M%SZ)
 
@@ -36,9 +33,6 @@ link_tree() {
 
 link_tree "$root/home"
 link_tree "$root/$os"
-
-# The rest only applies to this repo, not to overlays.
-[[ $root == "$(cd "$(dirname "$0")" && pwd)" ]] || exit 0
 
 if [[ ! -d $HOME/.tmux/plugins/tpm ]]; then
   git clone -q https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
