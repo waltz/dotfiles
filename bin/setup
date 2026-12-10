@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# Link the dotfiles into $HOME. Idempotent: safe to re-run at any time.
+#
+# Files are stored with plain, visible names. The `link` calls below map
+# each one to its dotted location. Real files that would be replaced
+# are moved into ~/.dotfiles-backup/<timestamp>/; stale symlinks are replaced.
+
+set -euo pipefail
+
+root=$(cd "$(dirname "$0")/.." && pwd)
+os=$(uname -s | tr '[:upper:]' '[:lower:]')
+backup_dir=$HOME/.dotfiles-backup/$(date -u +%Y%m%dT%H%M%SZ)
+
+# link <path in repo> <path under $HOME>
+link() {
+  local src=$root/$1 rel=$2 dst=$HOME/$2
+  if [[ ! -e $src ]]; then
+    echo "Missing source: $1" >&2
+    exit 1
+  fi
+  if [[ -L $dst && $(readlink "$dst") == "$src" ]]; then
+    return
+  fi
+  mkdir -p "$(dirname "$dst")"
+  if [[ -L $dst ]]; then
+    rm "$dst"
+  elif [[ -e $dst ]]; then
+    mkdir -p "$(dirname "$backup_dir/$rel")"
+    mv "$dst" "$backup_dir/$rel"
+    echo "Backed up: ~/$rel"
+  fi
+  ln -s "$src" "$dst"
+  echo "Linked: ~/$rel"
+}
+
+link zshrc                  .zshrc
+link gitconfig              .gitconfig
+link ignore                 .ignore
+link tmux.conf              .tmux.conf
+link nvim-init.lua          .config/nvim/init.lua
+link ghostty-config         .config/ghostty/config
+link zed-settings.json      .config/zed/settings.json
+link vimrc                  .vim/vimrc
+link plug.vim               .vim/autoload/plug.vim
+link digrc                  .digrc
+link default-go-packages    .default-go-packages
+link mise.toml              .config/mise/config.toml
+link tool-versions          .tool-versions
+
+# Directories vim expects
+mkdir -p "$HOME/.vim/backups" "$HOME/.vim/plugged"
+
+if [[ ! -d $HOME/.tmux/plugins/tpm ]]; then
+  git clone -q https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
+fi
+
+if [[ $os == darwin ]]; then
+  # Homebrew packages
+  if command -v brew >/dev/null; then
+    brew bundle --file="$root/Brewfile"
+  else
+    echo "Homebrew not found; skipping Brewfile" >&2
+  fi
+  # Key repeat
+  defaults write NSGlobalDomain KeyRepeat -int 2
+  defaults write NSGlobalDomain InitialKeyRepeat -int 15
+  # Save screenshots to the Downloads folder
+  defaults write com.apple.screencapture location ~/Downloads
+fi

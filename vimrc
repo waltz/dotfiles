@@ -80,8 +80,8 @@ autocmd VimEnter * if argc() == 0 && !exists("s:std_in") | NERDTree | endif
 
 let g:vim_jsx_pretty_colorful_config = 1
 
-" Open vim-test results in iTerm.
-let test#strategy = 'iterm'
+" Open vim-test results in iTerm on macOS, a vim terminal elsewhere.
+let test#strategy = has('mac') ? 'iterm' : 'vimterminal'
 
 nmap <silent> t<C-n> :TestNearest<CR>
 nmap <silent> t<C-f> :TestFile<CR>
